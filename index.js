@@ -130,4 +130,22 @@ app.put('/api/productos/:id', (req, res) => {
     res.status(200).json(productos[indice]);
 });
 
+//AQUÍ VA EL DELETE AKSJFKAF
 
+// 5. ELIMINAR un producto
+app.delete('/api/productos/:id', (req, res) => {
+    const idProducto = parseInt(req.params.id); 
+
+    const longitudInicial = productos.length;
+
+    // Filtra el array, manteniendo solo los productos cuyo ID no coincida con el ID a eliminar
+    productos = productos.filter(p => p.id !== idProducto);
+
+    if (productos.length === longitudInicial) {
+        // Si la longitud no cambió, el producto no existía
+        return res.status(404).json({ error: 'Producto no encontrado para eliminar.' });
+    }
+
+    // Código de Estado 204 No Content (Éxito sin datos para devolver)
+    res.status(204).send(); // Usamos send() sin contenido
+});
