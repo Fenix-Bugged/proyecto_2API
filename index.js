@@ -1,11 +1,12 @@
+//con esto se inicia el servidor de express xd
 const express = require('express');
 const app = express();
 const PORT = 3000;
-
+//
 
 app.use(express.json()); 
 
-
+// un "diccionario" para los productos que ya vienen y un contador para el siguiente si se añade
 let productos = [
     { id: 1, nombre: "Laptop", precio: 1200 },
     { id: 2, nombre: "Mouse Inalámbrico", precio: 25 },
@@ -29,6 +30,7 @@ app.get('/api/productos', (req, res) => {
     res.status(200).json(productos);
 });
 
+//este es el read wazaa
 
 app.get('/api/productos/:id', (req, res) => {
 
@@ -42,6 +44,31 @@ app.get('/api/productos/:id', (req, res) => {
     }
 
 
+    res.status(200).json(producto);
+});
+
+//aquí va el read wazaaa
+
+//1. con esto se obtienen TODOS los productos
+app.get('/api/productos', (req, res) => {
+    // Código de Estado 200 OK (Éxito)
+    res.status(200).json(productos);
+});
+
+// 2. OBTENER un producto por su ID
+app.get('/api/productos/:id', (req, res) => {
+    // req.params.id contiene el valor de :id en la URL. 
+    // Lo convertimos a número para comparar.
+    const idProducto = parseInt(req.params.id); 
+
+    const producto = productos.find(p => p.id === idProducto);
+
+    if (!producto) {
+        // Código de Estado 404 Not Found (Recurso no existe)
+        return res.status(404).json({ error: 'Producto no encontrado.' });
+    }
+
+    // Código de Estado 200 OK
     res.status(200).json(producto);
 });
 
