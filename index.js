@@ -99,3 +99,35 @@ app.post('/api/productos', (req, res) => {
     // Devolvemos el recurso creado
     res.status(201).json(productoParaGuardar);
 });
+
+//AQUÍ VA EL UPDATE 
+
+// 4. ACTUALIZAR un producto existente
+app.put('/api/productos/:id', (req, res) => {
+    const idProducto = parseInt(req.params.id); 
+    const datosActualizados = req.body;
+
+    const indice = productos.findIndex(p => p.id === idProducto);
+
+    if (indice === -1) {
+        // Código de Estado 404 Not Found
+        return res.status(404).json({ error: 'Producto no encontrado para actualizar.' });
+    }
+
+    // **Validación de Datos (IMPORTANTE)**
+    if (!datosActualizados.nombre || !datosActualizados.precio) {
+        return res.status(400).json({ error: 'Faltan campos: "nombre" y "precio" son requeridos para la actualización.' });
+    }
+
+    // Reemplazar el producto en el array
+    productos[indice] = {
+        id: idProducto, // Mantenemos el mismo ID
+        nombre: datosActualizados.nombre,
+        precio: parseFloat(datosActualizados.precio)
+    };
+
+    // Código de Estado 200 OK (Éxito)
+    res.status(200).json(productos[indice]);
+});
+
+
