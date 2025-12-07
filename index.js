@@ -72,3 +72,30 @@ app.get('/api/productos/:id', (req, res) => {
     res.status(200).json(producto);
 });
 
+//AQUÍ VA EL CREATE
+
+//CREAR un nuevo producto
+app.post('/api/productos', (req, res) => {
+    // req.body contiene los datos enviados por el cliente (el JSON)
+    const nuevoProducto = req.body; 
+
+    // **Validación de Datos (IMPORTANTE según el PDF)**
+    if (!nuevoProducto.nombre || !nuevoProducto.precio) {
+        // Código de Estado 400 Bad Request (Petición mal formada)
+        return res.status(400).json({ error: 'Faltan campos: "nombre" y "precio" son requeridos.' });
+    }
+    
+    // Asignar ID y limpiar datos (solo tomamos nombre y precio)
+    const productoParaGuardar = {
+        id: nextId++,
+        nombre: nuevoProducto.nombre,
+        precio: parseFloat(nuevoProducto.precio)
+    };
+
+    // Guardar en la 'Base de Datos'
+    productos.push(productoParaGuardar);
+
+    // Código de Estado 201 Created (Éxito en la creación)
+    // Devolvemos el recurso creado
+    res.status(201).json(productoParaGuardar);
+});
